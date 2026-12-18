@@ -4,6 +4,8 @@ D2D 是一个**免费、无激活、无服务器**的设备远程控制工具：
 
 开源仓库：https://github.com/benkeshengkk/D2D
 
+电脑端工具独立仓库：https://github.com/benkeshengkk/D2D-PC
+
 基于 [Easycontrol](https://github.com/mingzhixian/Easycontrol)（GPL-3.0）修改而来，本仓库同样以 **GPL-3.0** 许可发布。
 
 ## 功能
