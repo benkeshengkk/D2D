@@ -1,0 +1,63 @@
+# D2D
+
+D2D 是一个**免费、无激活、无服务器**的设备远程控制工具：手机控手机，电脑通过 USB 控屏并传文件。
+
+开源仓库：https://github.com/benkeshengkk/D2D
+
+基于 [Easycontrol](https://github.com/mingzhixian/Easycontrol)（GPL-3.0）修改而来，本仓库同样以 **GPL-3.0** 许可发布。
+
+## 功能
+
+- **手机控手机**：通过 ADB（无线调试 / 局域网 / 端口映射 / VPN）连接另一台手机，H.264 实时画面、触摸控制、剪贴板同步、音频（Android 12+ 被控端）。
+- **电脑控屏 + 传文件**（`pc/` 目录）：
+  - 手机用 USB 连上电脑且已授权 USB 调试后，自动弹出 scrcpy 控屏窗口；
+  - 一键导出照片（`/sdcard/DCIM`）、截图（`/sdcard/Pictures/Screenshots`）、下载（`/sdcard/Download`）；
+  - 发送文件到手机 `Download` 目录；
+  - `D2D-PC.bat` 双击启动，可放到「启动」文件夹实现开机常驻。
+- **完全免费**：没有激活码、没有付费限制、没有广告、没有统计 SDK；应用内隐私政策与关于页均为 D2D 自己的内容。
+
+## 使用前提
+
+- 被控端 / 连接端需要开启 **ADB 调试**，并已授权控制端的 ADB 公钥。
+- App 首次连接新设备时，需要目标机确认 RSA 授权弹窗。
+- 公网直连默认不加密，请使用 VPN / Tailscale 等加密隧道，不要把 ADB 端口直接暴露到公网。
+
+## 目录结构
+
+```
+app/            Android App（包名 com.d2d.app，应用名 D2D）
+server/         被控端 server（scrcpy 风格，打包进 app 的 res/raw）
+pc/             电脑端工具
+  D2D-PC.bat    双击启动 D2D 电脑助手
+  D2D-PC.pyw    自动控屏 + 导出/发送文件
+  scrcpy/       （需自行下载）scrcpy 5.1 win64 解压到这里，见下方「电脑端准备」
+  Relay.java    MuMu 等模拟器测试用的 TCP 简单跳板（可选）
+PRIVACY.md      中文隐私政策
+PRIVACY_EN.md   英文隐私政策
+NOTICE-D2D.md   修改说明与来源声明
+LICENSE         GPL-3.0
+```
+
+## 电脑端准备
+
+从 [scrcpy v5.1 release](https://github.com/Genymobile/scrcpy/releases/tag/v5.1) 下载 `scrcpy-win64-v5.1.zip`，解压后把里面的文件放到 `pc/scrcpy/`（需要其中的 `scrcpy.exe`、`adb.exe` 和 dll）。仓库不收录这些第三方二进制文件。
+
+## 构建
+
+环境：JDK 17、Android SDK（platform 34、build-tools 34.0.0）。
+
+```bash
+# 1. 先编被控端 server，会复制到 app/src/main/res/raw/easycontrol_server.jar
+./gradlew :server:copyRelease
+
+# 2. 再编 App
+./gradlew :app:assembleDebug
+```
+
+产物：`app/build/outputs/apk/debug/app-debug.apk`。
+
+## 许可
+
+- GPL-3.0，见 `LICENSE`。
+- 修改说明与归属见 `NOTICE-D2D.md`。
+- 隐私政策见 `PRIVACY.md` / `PRIVACY_EN.md`。

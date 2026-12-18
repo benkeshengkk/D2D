@@ -1,0 +1,22 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+server/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated server jar (run :server:copyRelease first)
+app/src/main/res/raw/easycontrol_server.jar
+
+# PC bundled third-party binaries
+pc/scrcpy/
+
+# Python / scratch
+__pycache__/
+*.pyc
+*.log
