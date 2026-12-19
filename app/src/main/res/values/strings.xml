@@ -15,7 +15,7 @@
   <!-- 设置页面 -->
   <string name="set_other_custom_key">自定义密钥</string>
   <string name="set_other_reset_key">重置密钥</string>
-  <string name="set_other_ip">查看本机IP</string>
+  <string name="set_other_ip">本机IP / 网络助手</string>
   <string name="set_other_locale">语言切换(中文/English)</string>
   <string name="set_about_website">关于 D2D</string>
   <string name="set_about_privacy">隐私政策</string>
@@ -118,5 +118,29 @@
   <string name="toast_float_per">需要悬浮窗权限</string>
 
   <string name="about_text">D2D 是一个免费、无激活的设备远程控制工具，基于 Easycontrol（GPL-3.0）修改而来。\n\n功能：手机控制另一台手机（需 ADB 调试）；电脑通过 USB 连接手机后自动控屏，并可导出照片、截图、下载目录或发送文件到手机。\n\n本软件完全免费，没有任何付费、会员或激活限制。\n\nD2D 源代码以 GPL-3.0 许可发布，开源仓库：https://github.com/benkeshengkk/D2D</string>
-  <string name="privacy_policy_text">D2D 隐私政策\n\n1. 不收集个人数据：D2D 没有账号、没有激活验证、没有广告，也不含统计或分析 SDK，不会把任何信息上传到开发者服务器。\n2. 仅保存在本机：设备列表、应用设置和 ADB 密钥对只保存在本机应用私有目录中，卸载应用即删除。\n3. 设备直连：投屏、控制和文件传输只在你主动连接的两台设备之间进行，不经过任何中转服务器（D2D 没有服务器）。\n4. 剪贴板与音频：开启剪贴板同步时，剪贴板内容只在已连接的设备之间传输；开启音频时，被控端声音只实时传到控制端。两者都不会被保存或上传。\n5. 权限用途：网络用于设备间连接；悬浮窗用于显示控制小窗；USB 用于有线连接和被控端启动。\n6. 安全提示：无线 ADB 与直连流量默认不加密，请只在可信网络中使用；跨公网连接请配合 VPN、Tailscale 等加密隧道。\n7. 开源说明：D2D 基于 Easycontrol（GPL-3.0）修改，源代码以 GPL-3.0 发布，隐私政策如有变化随源码一并公开。</string>
+  <string name="privacy_policy_text">D2D 隐私政策\n\n1. 不收集个人数据：D2D 没有账号、没有激活验证、没有广告，也不含统计或分析 SDK，不会把任何信息上传到开发者服务器。\n2. 仅保存在本机：设备列表、应用设置和 ADB 密钥对只保存在本机应用私有目录中，卸载应用即删除。\n3. 设备直连：投屏、控制和文件传输只在你主动连接的两台设备之间进行，不经过任何中转服务器（D2D 没有服务器）。\n4. 剪贴板与音频：开启剪贴板同步时，剪贴板内容只在已连接的设备之间传输；开启音频时，被控端声音只实时传到控制端。两者都不会被保存或上传。\n5. 权限用途：网络用于设备间连接；悬浮窗用于显示控制小窗；USB 用于有线连接和被控端启动。\n6. 公网 IPv6 检测：「本机IP / 网络助手」页的检测按钮会访问 api6.ipify.org / v6.ident.me 查询你的公网 IPv6，请求只含查询所需常规信息，不含设备标识或其他数据，结果只显示在本机、不上传。IP 页只列当前活动网络的地址。\n7. 安全提示：无线 ADB 与直连流量默认不加密，请只在可信网络中使用；跨公网连接请配合 VPN、Tailscale 等加密隧道。\n8. 开源说明：D2D 基于 Easycontrol（GPL-3.0）修改，源代码以 GPL-3.0 发布，隐私政策如有变化随源码一并公开。</string>
+  <!-- 跨网络连接 -->
+  <string name="device_connect_mode">连接方式</string>
+  <string name="device_connect_mode_detail">同一局域网用「自动」；跨网络用 IPv6 直连或 Tailscale/ZeroTier。UDP 打洞仍在开发中。</string>
+  <string-array name="device_connect_mode_list">
+    <item>自动 / 局域网直连</item>
+    <item>IPv6 公网直连</item>
+    <item>Tailscale / ZeroTier</item>
+    <item>UDP 打洞（开发中）</item>
+  </string-array>
+  <string name="toast_mode_punch_soon">UDP 打洞模式还在开发中，这次没有连接。请先把连接方式改成「IPv6 公网直连」或「Tailscale / ZeroTier」。</string>
+  <string name="toast_mode_ipv6_address">IPv6 直连模式需要填对方的 IPv6 地址（形如 [2408:...]），可以在对方手机的「本机IP / 网络助手」页复制。</string>
+  <string name="toast_mode_ipv6_fail">IPv6 直连失败：%1$s。请检查：① 地址是对方「本机IP」页里的公网 IPv6；② 对方已开启 ADB 5555 和无线调试；③ 两边运营商/路由器没有封禁入站 IPv6。</string>
+  <string name="toast_mode_tailscale_fail">Tailscale/ZeroTier 直连失败：%1$s。请检查：① 两台设备都装了 Tailscale/ZeroTier 并登录同一账号；② 对方在虚拟局域网里在线；③ 地址填的是 100.x 虚拟 IP，且对方已开启 ADB 5555。</string>
+  <string name="toast_mode_auto_fail">连接失败：%1$s。请检查地址、ADB 端口和对方是否已开启无线调试；跨网络请改用 IPv6 或 Tailscale 模式。</string>
+  <string name="ip_tailscale_none">Tailscale / ZeroTier：未发现 100.x 地址（安装并登录后才会出现）</string>
+  <string name="ip_tailscale_found">Tailscale / ZeroTier 地址：%1$s（可在设备页作为普通 IP 使用）</string>
+  <string name="ip_detect_public_ipv6">检测本机公网 IPv6</string>
+  <string name="ip_public_ipv6_not_detected">尚未检测</string>
+  <string name="ip_detecting">正在检测…</string>
+  <string name="ip_public_ipv6_result">公网 IPv6：%1$s（点击复制）</string>
+  <string name="ip_public_ipv6_fail">没有检测到公网 IPv6：当前网络可能只有 IPv4，或运营商没有分配 IPv6。IPv6 直连需要两台设备都有公网 IPv6。</string>
+  <string name="ip_public_ipv6">公网 IPv6</string>
+  <string name="ip_public_ipv6_detail">检测会访问 api6.ipify.org / v6.ident.me，只查询你的公网 IP，不发送其他数据。</string>
+  <string name="ip_mode_hint">跨网络连接三种方式：\n1. IPv6 直连：两台设备都有公网 IPv6 时，在设备页选「IPv6 公网直连」，地址填对方的公网 IPv6。\n2. Tailscale / ZeroTier：两台设备装同一账号，用 100.x 地址当普通局域网 IP 连接，最稳。\n3. UDP 打洞：还在开发中，暂时不可用。\n\n被控端需要开启 ADB 调试（无线调试或 adb tcpip 5555），并允许本机的 ADB 公钥。无线 ADB 默认不加密，公网使用请配合 VPN/Tailscale。</string>
 </resources>

@@ -40,6 +40,9 @@ public class PublicTools {
 
   // 解析地址
   public static String getIp(String address) throws IOException {
+    address = address.trim();
+    // 兼容 [IPv6] 写法
+    if (address.startsWith("[") && address.endsWith("]")) address = address.substring(1, address.length() - 1);
     if (address.contains("*")) {
       if (address.equals("*gateway*")) address = getGateway();
       if (address.contains("*netAddress*")) address = address.replace("*netAddress*", getNetAddress());
@@ -47,14 +50,25 @@ public class PublicTools {
     return address;
   }
 
-  // 获取IP地址
+  // 获取IP地址（只列当前活动网络；避免把未启用的蜂窝 IPv6 当成可用直连地址）
   public static Pair<ArrayList<String>, ArrayList<String>> getLocalIp() {
     ArrayList<String> ipv4Addresses = new ArrayList<>();
     ArrayList<String> ipv6Addresses = new ArrayList<>();
+    String activeInterfaceName = null;
+    try {
+      android.net.ConnectivityManager connectivityManager = (android.net.ConnectivityManager) AppData.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE);
+      android.net.Network activeNetwork = connectivityManager.getActiveNetwork();
+      if (activeNetwork != null) {
+        android.net.LinkProperties linkProperties = connectivityManager.getLinkProperties(activeNetwork);
+        if (linkProperties != null) activeInterfaceName = linkProperties.getInterfaceName();
+      }
+    } catch (Exception ignored) {
+    }
     try {
       Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
       while (networkInterfaces.hasMoreElements()) {
         NetworkInterface networkInterface = networkInterfaces.nextElement();
+        if (activeInterfaceName != null && !activeInterfaceName.equals(networkInterface.getName())) continue;
         Enumeration<InetAddress> inetAddresses = networkInterface.getInetAddresses();
         while (inetAddresses.hasMoreElements()) {
           InetAddress inetAddress = inetAddresses.nextElement();

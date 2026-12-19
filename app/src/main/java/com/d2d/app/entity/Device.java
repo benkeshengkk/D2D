@@ -5,10 +5,16 @@ import java.util.Objects;
 public class Device {
   public static final int TYPE_NETWORK = 1;
   public static final int TYPE_LINK = 2;
+  // 连接方式
+  public static final int MODE_AUTO = 0;      // 自动 / 局域网直连
+  public static final int MODE_IPV6 = 1;      // IPv6 公网直连
+  public static final int MODE_TAILSCALE = 2; // Tailscale / ZeroTier 虚拟局域网
+  public static final int MODE_PUNCH = 3;     // UDP 打洞（实验中）
   public final String uuid;
   public final int type;
   public String name;
   public String address = "";
+  public int connectMode = MODE_AUTO;
   public String startApp = "";
   public int adbPort = 5555;
   public int serverPort = 25166;
@@ -64,6 +70,7 @@ public class Device {
     Device newDevice = new Device(uuid, type);
     newDevice.name = name;
     newDevice.address = address;
+    newDevice.connectMode = connectMode;
     newDevice.startApp = startApp;
     newDevice.adbPort = adbPort;
     newDevice.serverPort = serverPort;

@@ -16,6 +16,7 @@
   - 开源仓库地址：https://github.com/benkeshengkk/D2D
   - 推送文件的目标目录由 `/sdcard/Download/Easycontrol/` 改为 `/sdcard/Download/D2D/`
   - 新增电脑端工具 `pc/D2D-PC.pyw`（scrcpy 自动控屏 + 文件导出/发送）与 `README.md`
+  - 2026-12-19：新增每设备「连接方式」（局域网 / IPv6 公网直连 / Tailscale·ZeroTier / UDP 打洞占位）；「本机IP / 网络助手」页只列当前活动网络地址，并可检测公网 IPv6（访问 api6.ipify.org / v6.ident.me）；连接失败按模式给出原因与下一步提示；TCP 连接加 8 秒超时
   - 后续 D2D 化改造记在 `README.md`
 
 ## 旧版

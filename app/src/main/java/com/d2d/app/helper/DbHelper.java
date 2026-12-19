@@ -14,7 +14,7 @@ import com.d2d.app.entity.Device;
 public class DbHelper extends SQLiteOpenHelper {
 
   private static final String dataBaseName = "app.db";
-  private static final int version = 23;
+  private static final int version = 24;
   private final String tableName = "DevicesDb";
 
   public DbHelper(Context context) {
@@ -29,6 +29,7 @@ public class DbHelper extends SQLiteOpenHelper {
     stringBuilder.append("type integer,");
     stringBuilder.append("name text,");
     stringBuilder.append("address text,");
+    stringBuilder.append("connectMode integer,");
     stringBuilder.append("startApp text,");
     stringBuilder.append("adbPort integer,");
     stringBuilder.append("serverPort integer,");
@@ -126,6 +127,7 @@ public class DbHelper extends SQLiteOpenHelper {
     values.put("type", device.type);
     values.put("name", device.name);
     values.put("address", device.address);
+    values.put("connectMode", device.connectMode);
     values.put("startApp", device.startApp);
     values.put("adbPort", device.adbPort);
     values.put("serverPort", device.serverPort);
@@ -172,6 +174,10 @@ public class DbHelper extends SQLiteOpenHelper {
         }
         case "address": {
           device.address = cursor.getString(i);
+          break;
+        }
+        case "connectMode": {
+          device.connectMode = cursor.getInt(i);
           break;
         }
         case "startApp": {

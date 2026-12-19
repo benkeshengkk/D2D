@@ -15,7 +15,7 @@
   <!-- 设置页面 -->
   <string name="set_other_custom_key">Custom ADB key</string>
   <string name="set_other_reset_key">Reset ADB key</string>
-  <string name="set_other_ip">IP addresses</string>
+  <string name="set_other_ip">IP / Network helper</string>
   <string name="set_other_locale">Change language(中文/English)</string>
   <string name="set_about_website">About D2D</string>
   <string name="set_about_privacy">Privacy Policy</string>
@@ -118,5 +118,29 @@
   <string name="toast_float_per">Need floating window permission</string>
 
   <string name="about_text">D2D is a free device remote-control tool with no activation. It is based on Easycontrol (GPL-3.0).\n\nFeatures: control another phone from your phone (ADB debugging required); when a phone is connected to a PC via USB, a control window opens automatically, and you can export photos, screenshots and downloads or send files to the phone.\n\nD2D is completely free. There is no payment, subscription or activation limit.\n\nD2D source code is released under GPL-3.0. Repository: https://github.com/benkeshengkk/D2D</string>
-  <string name="privacy_policy_text">D2D Privacy Policy\n\n1. No personal data collection: D2D has no account, no activation check, no ads and no analytics SDK. It does not upload any information to a developer server.\n2. Stored locally only: the device list, app settings and ADB key pair are kept only in the app private directory on this device and are removed when the app is uninstalled.\n3. Direct device connection: screen mirroring, control and file transfer happen only between the two devices you connect. No relay server is used (D2D has no server).\n4. Clipboard and audio: when clipboard sync is enabled, clipboard content is transferred only between connected devices; when audio is enabled, sound from the controlled device is streamed to the controller in real time. Neither is stored or uploaded.\n5. Permissions: network is used to connect devices; overlay permission is used for the floating control window; USB is used for wired connection and starting the controlled side.\n6. Security note: wireless ADB and direct connections are not encrypted by default. Use them only on trusted networks, and use an encrypted tunnel such as VPN or Tailscale over the public internet.\n7. Open source: D2D is modified from Easycontrol (GPL-3.0) and released under GPL-3.0. Any privacy policy changes will be published with the source code.</string>
+  <string name="privacy_policy_text">D2D Privacy Policy\n\n1. No personal data collection: D2D has no account, no activation check, no ads and no analytics SDK. It does not upload any information to a developer server.\n2. Stored locally only: the device list, app settings and ADB key pair are kept only in the app private directory on this device and are removed when the app is uninstalled.\n3. Direct device connection: screen mirroring, control and file transfer happen only between the two devices you connect. No relay server is used (D2D has no server).\n4. Clipboard and audio: when clipboard sync is enabled, clipboard content is transferred only between connected devices; when audio is enabled, sound from the controlled device is streamed to the controller in real time. Neither is stored or uploaded.\n5. Permissions: network is used to connect devices; overlay permission is used for the floating control window; USB is used for wired connection and starting the controlled side.\n6. Public IPv6 detection: the detect button on the IP / Network helper page contacts api6.ipify.org / v6.ident.me to look up your public IPv6. The request contains only regular network information, no device identifiers or other data; the result is shown only on this device and is not uploaded. The IP page lists only the currently active network.\n7. Security note: wireless ADB and direct connections are not encrypted by default. Use them only on trusted networks, and use an encrypted tunnel such as VPN or Tailscale over the public internet.\n8. Open source: D2D is modified from Easycontrol (GPL-3.0) and released under GPL-3.0. Any privacy policy changes will be published with the source code.</string>
+  <!-- Cross-network connection -->
+  <string name="device_connect_mode">Connection mode</string>
+  <string name="device_connect_mode_detail">Use Auto on the same LAN; use IPv6 or Tailscale/ZeroTier across networks. UDP hole punching is still in development.</string>
+  <string-array name="device_connect_mode_list">
+    <item>Auto / LAN direct</item>
+    <item>IPv6 direct</item>
+    <item>Tailscale / ZeroTier</item>
+    <item>UDP hole punching (in development)</item>
+  </string-array>
+  <string name="toast_mode_punch_soon">UDP hole punching is still in development, so nothing was connected. Please switch the connection mode to "IPv6 direct" or "Tailscale / ZeroTier".</string>
+  <string name="toast_mode_ipv6_address">IPv6 direct mode needs the other device\'s IPv6 address (like [2408:...]). Copy it from the other phone\'s "IP / Network helper" page.</string>
+  <string name="toast_mode_ipv6_fail">IPv6 direct connection failed: %1$s. Check: (1) the address is the public IPv6 shown on the other phone; (2) ADB 5555 and wireless debugging are enabled there; (3) neither carrier nor router blocks inbound IPv6.</string>
+  <string name="toast_mode_tailscale_fail">Tailscale/ZeroTier connection failed: %1$s. Check: (1) both devices run Tailscale/ZeroTier with the same account; (2) the other device is online in the virtual network; (3) the address is its 100.x IP and ADB 5555 is enabled there.</string>
+  <string name="toast_mode_auto_fail">Connection failed: %1$s. Check the address, ADB port and whether wireless debugging is enabled on the other device. Across networks, switch to IPv6 or Tailscale mode.</string>
+  <string name="ip_tailscale_none">Tailscale / ZeroTier: no 100.x address found (it appears after installing and signing in)</string>
+  <string name="ip_tailscale_found">Tailscale / ZeroTier address: %1$s (usable as a normal IP in device settings)</string>
+  <string name="ip_detect_public_ipv6">Detect public IPv6</string>
+  <string name="ip_public_ipv6_not_detected">Not detected yet</string>
+  <string name="ip_detecting">Detecting…</string>
+  <string name="ip_public_ipv6_result">Public IPv6: %1$s (tap to copy)</string>
+  <string name="ip_public_ipv6_fail">No public IPv6 detected: this network may only have IPv4, or the carrier did not assign IPv6. IPv6 direct connection requires public IPv6 on both devices.</string>
+  <string name="ip_public_ipv6">Public IPv6</string>
+  <string name="ip_public_ipv6_detail">Detection contacts api6.ipify.org / v6.ident.me to look up your public IP only; no other data is sent.</string>
+  <string name="ip_mode_hint">Three ways to connect across networks:\n1. IPv6 direct: when both devices have public IPv6, choose "IPv6 direct" in device settings and enter the other device\'s public IPv6.\n2. Tailscale / ZeroTier: install on both devices with the same account, then use the 100.x address as a normal LAN IP. Most reliable.\n3. UDP hole punching: still in development.\n\nThe controlled device must enable ADB debugging (wireless debugging or adb tcpip 5555) and authorize this device\'s ADB key. Wireless ADB is not encrypted by default; use a VPN/Tailscale over the public internet.</string>
 </resources>

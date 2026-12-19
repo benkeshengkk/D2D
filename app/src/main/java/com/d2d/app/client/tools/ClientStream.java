@@ -50,12 +50,13 @@ public class ClientStream {
     // 连接
     connectThread = new Thread(() -> {
       try {
+        checkConnectMode(device);
         adb = AdbTools.connectADB(device);
         startServer(device);
         connectServer(device);
         handle.run(true);
       } catch (Exception e) {
-        PublicTools.logToast("stream", e.toString(), true);
+        PublicTools.logToast("stream", buildConnectError(device, e), true);
         handle.run(false);
       } finally {
         timeOutThread.interrupt();
@@ -63,6 +64,33 @@ public class ClientStream {
     });
     connectThread.start();
     timeOutThread.start();
+  }
+
+  // 检查连接方式与地址是否匹配
+  private void checkConnectMode(Device device) throws Exception {
+    if (device.isLinkDevice()) return;
+    if (device.connectMode == Device.MODE_PUNCH) throw new Exception(getString(R.string.toast_mode_punch_soon));
+    if (device.connectMode == Device.MODE_IPV6 && !device.address.contains(":")) throw new Exception(getString(R.string.toast_mode_ipv6_address));
+  }
+
+  // 把连接失败翻译成人话：告诉用户为什么失败、下一步做什么
+  private String buildConnectError(Device device, Exception e) {
+    String detail = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+    if (device.isLinkDevice()) return detail;
+    switch (device.connectMode) {
+      case Device.MODE_PUNCH:
+        return detail;
+      case Device.MODE_IPV6:
+        return getString(R.string.toast_mode_ipv6_fail, detail);
+      case Device.MODE_TAILSCALE:
+        return getString(R.string.toast_mode_tailscale_fail, detail);
+      default:
+        return getString(R.string.toast_mode_auto_fail, detail);
+    }
+  }
+
+  private String getString(int resId, Object... args) {
+    return AppData.applicationContext.getString(resId, args);
   }
 
   // 启动Server

@@ -12,7 +12,18 @@ public class TcpChannel implements AdbChannel {
   private final OutputStream outputStream;
 
   public TcpChannel(String host, int port) throws IOException {
-    socket = new Socket(host, port);
+    socket = new Socket();
+    try {
+      // 设置连接超时，避免地址不可达时长时间卡住
+      socket.connect(new java.net.InetSocketAddress(host, port), 8000);
+    } catch (IOException e) {
+      try {
+        socket.close();
+      } catch (IOException ignored) {
+      }
+      String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+      throw new IOException("无法连接 " + host + ":" + port + "（" + reason + "）", e);
+    }
     inputStream = socket.getInputStream();
     outputStream = socket.getOutputStream();
   }

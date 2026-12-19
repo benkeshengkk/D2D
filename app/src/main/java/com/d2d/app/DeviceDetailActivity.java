@@ -65,6 +65,25 @@ public class DeviceDetailActivity extends Activity {
     activityDeviceDetailBinding.startApp.setText(device.startApp);
     activityDeviceDetailBinding.adbPort.setText(String.valueOf(device.adbPort));
     activityDeviceDetailBinding.serverPort.setText(String.valueOf(device.serverPort));
+    // 连接方式（局域网 / IPv6 / Tailscale / UDP打洞）
+    final String[] connectModes = getResources().getStringArray(R.array.device_connect_mode_list);
+    ArrayAdapter<String> connectModeAdapter = new ArrayAdapter<>(AppData.applicationContext, R.layout.item_spinner_item, connectModes);
+    int modeIndex = Math.max(0, Math.min(device.connectMode, connectModes.length - 1));
+    activityDeviceDetailBinding.layoutConnectMode.addView(ViewTools.createSpinnerCard(
+      this,
+      getString(R.string.device_connect_mode),
+      getString(R.string.device_connect_mode_detail),
+      connectModes[modeIndex],
+      connectModeAdapter,
+      str -> {
+        for (int i = 0; i < connectModes.length; i++) {
+          if (connectModes[i].equals(str)) {
+            device.connectMode = i;
+            break;
+          }
+        }
+      }
+    ).getRoot());
     activityDeviceDetailBinding.customResolution.setVisibility(device.customResolutionOnConnect ? View.VISIBLE : View.GONE);
     activityDeviceDetailBinding.customResolutionWidth.setText(String.valueOf(device.customResolutionWidth));
     activityDeviceDetailBinding.customResolutionHeight.setText(String.valueOf(device.customResolutionHeight));
@@ -107,12 +126,14 @@ public class DeviceDetailActivity extends Activity {
     activityDeviceDetailBinding.buttonScan.setOnClickListener(v -> scanAddress());
     // 设置确认按钮监听
     activityDeviceDetailBinding.ok.setOnClickListener(v -> {
-      String name = String.valueOf(activityDeviceDetailBinding.name.getText());
-      String address = String.valueOf(activityDeviceDetailBinding.address.getText());
+      String name = String.valueOf(activityDeviceDetailBinding.name.getText()).trim();
+      String address = String.valueOf(activityDeviceDetailBinding.address.getText()).trim();
       if (name.equals("----") || name.equals("") || address.equals("")) {
         Toast.makeText(this, getString(R.string.toast_config), Toast.LENGTH_SHORT).show();
         return;
       }
+      // IPv6 地址统一加上方括号，方便识别与复制
+      if (!device.isLinkDevice() && address.contains(":") && !address.startsWith("[")) address = "[" + address + "]";
       device.name = name;
       device.address = device.isLinkDevice() ? device.uuid : address;
       device.startApp = String.valueOf(activityDeviceDetailBinding.startApp.getText());
