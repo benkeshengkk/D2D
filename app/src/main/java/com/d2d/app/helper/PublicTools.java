@@ -50,17 +50,24 @@ public class PublicTools {
     return address;
   }
 
-  // 获取IP地址（只列当前活动网络；避免把未启用的蜂窝 IPv6 当成可用直连地址）
+  // 获取IP地址（只列当前活动网络 + 已连接的 VPN/Tailscale 网卡；避免把未启用的蜂窝 IPv6 当成可用直连地址）
   public static Pair<ArrayList<String>, ArrayList<String>> getLocalIp() {
     ArrayList<String> ipv4Addresses = new ArrayList<>();
     ArrayList<String> ipv6Addresses = new ArrayList<>();
-    String activeInterfaceName = null;
+    java.util.HashSet<String> allowedInterfaces = new java.util.HashSet<>();
     try {
       android.net.ConnectivityManager connectivityManager = (android.net.ConnectivityManager) AppData.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE);
       android.net.Network activeNetwork = connectivityManager.getActiveNetwork();
       if (activeNetwork != null) {
         android.net.LinkProperties linkProperties = connectivityManager.getLinkProperties(activeNetwork);
-        if (linkProperties != null) activeInterfaceName = linkProperties.getInterfaceName();
+        if (linkProperties != null && linkProperties.getInterfaceName() != null) allowedInterfaces.add(linkProperties.getInterfaceName());
+      }
+      // Tailscale / ZeroTier / WireGuard 等 VPN 不是默认网络，但它的地址正是跨网直连要用的
+      for (android.net.Network network : connectivityManager.getAllNetworks()) {
+        android.net.NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
+        if (capabilities == null || !capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)) continue;
+        android.net.LinkProperties linkProperties = connectivityManager.getLinkProperties(network);
+        if (linkProperties != null && linkProperties.getInterfaceName() != null) allowedInterfaces.add(linkProperties.getInterfaceName());
       }
     } catch (Exception ignored) {
     }
@@ -68,7 +75,11 @@ public class PublicTools {
       Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
       while (networkInterfaces.hasMoreElements()) {
         NetworkInterface networkInterface = networkInterfaces.nextElement();
-        if (activeInterfaceName != null && !activeInterfaceName.equals(networkInterface.getName())) continue;
+        String name = networkInterface.getName();
+        boolean isVpnInterface = name != null && (name.startsWith("tun") || name.startsWith("wg") || name.startsWith("tailscale"));
+        // 开着 Tailscale 时默认网络会变成 VPN：同时保留 Wi-Fi 等本机网卡，只排除未启用的蜂窝网卡
+        boolean isInactiveCellular = name != null && name.startsWith("ccmni");
+        if (!allowedInterfaces.contains(name) && !isVpnInterface && isInactiveCellular) continue;
         Enumeration<InetAddress> inetAddresses = networkInterface.getInetAddresses();
         while (inetAddresses.hasMoreElements()) {
           InetAddress inetAddress = inetAddresses.nextElement();
